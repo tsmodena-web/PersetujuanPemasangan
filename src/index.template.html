@@ -528,29 +528,49 @@ details.group.arow.stopped>summary .tile-ico,details.group.arow.found>summary .t
 
 </style>
 <style id="standar-ui-v1">
-/* ===== STANDAR UI BERSAMA MODENA TS v1 (2026-W47) =====
-   Blok ini IDENTIK di Form Service Result, Checklist Unit Pendingin, dan Persetujuan Pemasangan.
-   Hanya tampilan. Tidak menyentuh area output (.paper / #outputFrame / #printArea). */
+/* ===== STANDAR UI BERSAMA MODENA TS v3 (2026-12-17) - design system "MODENA PPT & Web" (https://claude.ai/artifact/9TctatagU3qeDmM9m8cGzq) =====
+   Teal MODENA sebagai satu-satunya aksen + netral Legion + Inter. Dibungkus <style id="standar-ui-v1"> (id tetap agar kompatibel).
+   IDENTIK byte-per-byte di Form Service Result, Checklist Unit Pendingin, dan Persetujuan Pemasangan.
+   Hanya tampilan. Tidak menyentuh area output (.paper / #outputFrame / #printArea). Keputusan: [[K-0004 Aksen teal MODENA]] */
 :root{
-  --ui-ink:#1f2430; --ui-muted:#667085; --ui-line:#e4e7ec; --ui-bg:#f6f7fb; --ui-card:#fff; --ui-field:#d0d5dd;
-  --ui-primary:#7c5cf0; --ui-primary-d:#5b3fd1; --ui-primary-soft:#f4f1ff; --ui-primary-line:#ddd5fb;
-  --ui-danger:#c4321c; --ui-danger-bg:#fff1ee; --ui-danger-line:#f3b9ae;
-  --ui-warn:#7a4a00; --ui-warn-bg:#fff3d6; --ui-warn-line:#d99a00;
-  --ui-info:#1e40af; --ui-info-bg:#e8f0ff; --ui-info-line:#7ea2f2;
-  --ui-ok:#198754; --ui-ok-bg:#e8f6ee; --ui-ok-line:#6fc69a;
+  /* teal MODENA */
+  --ui-p25:#F2FDFE; --ui-p50:#EFFDFE; --ui-p100:#D8F3F4; --ui-p200:#C5ECEF; --ui-p300:#8ADADF; --ui-p600:#3CC1C9; --ui-p700:#2E5667; --ui-p900:#002B35;
+  /* netral (abu Legion) */
+  --ui-ink:#101828; --ui-muted:#667085; --ui-line:#EAECF0; --ui-bg:#F9FAFB; --ui-card:#fff; --ui-field:#D0D5DD;
+  --ui-gray-25:#FCFCFD; --ui-gray-50:#F9FAFB; --ui-gray-100:#F2F4F7; --ui-gray-200:#EAECF0; --ui-gray-300:#D0D5DD; --ui-gray-400:#98A2B3;
+  --ui-gray-500:#667085; --ui-gray-600:#475467; --ui-gray-700:#344054; --ui-gray-800:#1D2939; --ui-gray-900:#101828;
+  /* gelap (sidebar/header MODENA) */
+  --ui-dark:#171717; --ui-dark-2:#262626; --ui-dark-line:#3a3a3a; --ui-dark-text:#ededed;
+  /* primer = teal MODENA. Teks DI ATAS primer selalu gelap (--ui-on-primary), bukan putih.
+     Teal sebagai WARNA TEKS hanya untuk >=24px; teks/ikon kecil beraksen memakai --ui-primary-ink. */
+  --ui-primary:#3CC1C9; --ui-primary-d:#8ADADF; --ui-primary-dd:#2E5667; --ui-primary-soft:#EFFDFE; --ui-primary-line:#C5ECEF;
+  --ui-primary-ink:#002B35; --ui-on-primary:#101828; --ui-primary-hover:#8ADADF;
+  --ui-secondary:#2E5667;
+  /* status (Legion; teks memakai tingkat yang lolos AA) */
+  --ui-danger:#D92D20; --ui-danger-d:#B42318; --ui-danger-500:#F04438; --ui-danger-bg:#FEF3F2; --ui-danger-line:#FDA29B;
+  --ui-warn:#B54708; --ui-warn-500:#F79009; --ui-warn-600:#DC6803; --ui-warn-bg:#FFFAEB; --ui-warn-line:#FEC84B;
+  --ui-info:#1570EF; --ui-info-600:#1570EF; --ui-info-bg:#EFF8FF; --ui-info-line:#84ADFF;
+  --ui-ok:#027A48; --ui-ok-500:#12B76A; --ui-ok-600:#039855; --ui-ok-bg:#ECFDF3; --ui-ok-line:#6CE9A6;
   --ui-font:Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
-  --ui-r-card:10px; --ui-r-ctl:8px; --ui-r-tile:9px; --ui-r-pill:999px;
+  /* radius MODENA: kontrol 8, kartu/tile 10, pill 999 */
+  --ui-r-2:2px; --ui-r-4:4px; --ui-r-6:6px; --ui-r-8:8px; --ui-r-10:10px; --ui-r-12:12px; --ui-r-16:16px;
+  --ui-r-card:10px; --ui-r-ctl:8px; --ui-r-tile:10px; --ui-r-pill:999px;
+  /* elevation MODENA: kartu e2 tipis, bar/toast e3 */
+  --ui-elev-1:0 1px 0 rgba(0,0,0,.05); --ui-elev-2:0 1px 2px rgba(16,24,40,.06); --ui-elev-3:0 4px 20px rgba(0,0,0,.18);
   --ui-touch:44px; --ui-gap:12px;
-  --ui-focus:3px solid color-mix(in srgb, var(--ui-primary) 35%, transparent);
+  --ui-focus:2px solid #101828;
+  --ui-focus-ring:0 0 0 4px #D8F3F4;
 }
 body{font-family:var(--ui-font)}
 button,input,select,textarea{font-family:inherit}
 :focus-visible{outline:var(--ui-focus);outline-offset:2px}
 input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea{border-radius:var(--ui-r-ctl);font-size:max(16px,1rem)}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):focus,select:focus,textarea:focus{border-color:var(--ui-primary-d);box-shadow:var(--ui-focus-ring)}
+input[type=checkbox],input[type=radio]{accent-color:var(--ui-primary)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
 }
-/* ===== akhir STANDAR UI BERSAMA v1 ===== */
+/* ===== akhir STANDAR UI BERSAMA v3 ===== */
 </style>
 <style id="ui-override-2026-w47">
 /* ===== OVERRIDE UI 2026-W47 (tampilan saja; area output #printArea tidak disentuh) ===== */
@@ -601,6 +621,105 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),
 .step-tab.active span{background:var(--ui-primary);color:#fff}
 .wizard-actions{border-radius:var(--ui-r-card)}
 @media(max-width:600px){.wizard-actions{border-radius:var(--ui-r-card) var(--ui-r-card) 0 0}}
+</style>
+<style id="ui-modena-v3-persetujuan">
+/* ===== Pemetaan warna lokal -> token standar UI v3 (tampilan saja; .paper / #outputFrame / #printArea tidak disentuh) ===== */
+:root{--ink:var(--ui-ink);--muted:var(--ui-muted);--line:var(--ui-gray-200);--bg:var(--ui-bg);
+ --ac:var(--ui-primary);--ac-d:var(--ui-primary-ink);--ac-s:var(--ui-p50);--ac-b:var(--ui-p200);
+ --danger:var(--ui-danger);--danger-s:var(--ui-danger-bg);--danger-b:var(--ui-danger-line);
+ --warn-s:var(--ui-warn-bg);--warn-b:var(--ui-warn-line);--ok:var(--ui-ok);
+ --c-t:var(--ui-warn);--c-bg:var(--ui-warn-bg);--c-bd:var(--ui-warn-600);
+ --e-t:color-mix(in srgb,var(--ui-info) 82%,#101828);--e-bg:var(--ui-info-bg);--e-bd:var(--ui-info-line);
+ --s-t:var(--ui-danger-d);--s-bg:var(--ui-danger-bg);--s-bd:var(--ui-danger);
+ --ok-t:var(--ui-ok);--ok-bg:var(--ui-ok-bg);--ok-bd:var(--ui-ok-line)}
+body{background:var(--ui-bg);color:var(--ui-ink)}
+/* header / brand */
+.top{background:#fff;border-bottom:1px solid var(--ui-gray-200)}
+.brand>.bi{background:var(--ui-dark);color:var(--ui-primary);border-radius:var(--ui-r-tile)}
+/* tombol */
+.btn,.btn.sm{border-radius:var(--ui-r-ctl);border-color:var(--ui-gray-300);color:var(--ui-ink);background:#fff}
+.btn:hover{background:var(--ui-p50);border-color:var(--ui-p300)}
+.btn.primary,.btn.primary:hover{color:var(--ui-on-primary)}
+.btn.primary{background:var(--ui-primary);border-color:var(--ui-primary)}
+.btn.primary:hover{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.btn.danger{color:var(--ui-danger-d);border-color:var(--ui-danger-line)}
+.btn.danger:hover{background:var(--ui-danger-bg)}
+.btn:disabled{opacity:.5}
+.jump-link{color:var(--ui-primary-ink);border-color:var(--ui-p200);border-radius:var(--ui-r-ctl)}
+/* field & fokus */
+input,select,textarea{border-color:var(--ui-gray-300);border-radius:var(--ui-r-ctl)}
+input[readonly]{background:var(--ui-gray-100)}
+input:focus,select:focus,textarea:focus{border-color:var(--ui-primary-d);box-shadow:var(--ui-focus-ring);outline:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.tile:focus-visible,.topt:focus-visible,.opt:focus-within,button:focus-visible{outline:var(--ui-focus);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{box-shadow:var(--ui-focus-ring)}
+.bigcard:focus-visible{outline:var(--ui-focus);outline-offset:3px}
+input[type=checkbox],input[type=radio],.opt-l input{accent-color:var(--ui-primary)}
+.sig-consent input{accent-color:var(--ui-ok)}
+/* kartu */
+.card,.hero,.lab,.quicklink,.preflight,.acc details,details.group,.completion-nav,.say-card,.gl-area{background:#fff;border:1px solid var(--ui-gray-300);border-radius:var(--ui-r-card);box-shadow:var(--ui-elev-2)}
+details.group.arow,.alist details.group{box-shadow:none}
+details.group.found{border-color:var(--ui-primary)}
+details.group.stopped{border:2px solid var(--ui-danger)}
+.progress-strip,.context-bar,.wizard-actions{border-color:var(--ui-gray-300)}
+.context-bar .ic,.progress-strip .ic,.preflight-list .ic,.group-title .ic,.acc summary::after,details.group>summary::after{color:var(--ui-primary-ink)}
+.progress-strip::after{background:var(--ui-primary)}
+.title-icon,.edu-ico,.flow-ico,.tile-ico{background:var(--ui-p100);color:var(--ui-primary-ink)}
+.brand small,.muted,.hint{color:var(--ui-muted)}
+/* teks/tint beraksen */
+.tag.hi{background:var(--ui-p50);color:var(--ui-primary-ink);border-color:var(--ui-p200)}
+.tag{background:var(--ui-gray-100)}
+.tag.on{background:var(--ui-ok-bg);color:var(--ui-ok);border:1px solid var(--ui-ok-line)}
+.prio-head{color:var(--ui-primary-ink)}
+.inline-check:has(input:checked),.tile.active{border-color:var(--ui-primary-d);background:var(--ui-p50)}
+.tile.active{box-shadow:var(--ui-focus-ring)}
+.tile.prio .tile-st{color:var(--ui-primary-ink)}
+details.group.arow.prio{border-color:var(--ui-primary);background:var(--ui-p25);box-shadow:var(--ui-focus-ring)}
+details.group.arow.prio>summary .tile-ico{background:var(--ui-primary);color:var(--ui-on-primary)}
+.area-toggle{border-color:var(--ui-p200);background:var(--ui-p50)}
+.area-toggle:has(input:checked){border-color:var(--ui-primary-d);background:var(--ui-p50);color:var(--ui-primary-ink)}
+.say{border-left-color:var(--ui-primary);background:var(--ui-p50)}
+.cf-lane.go{background:var(--ui-p25);border-color:var(--ui-p200)}
+.cf-n.start,.flow-node.start{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.cf-n.start small{color:var(--ui-on-primary)}
+.flow-node.start .flow-ico{background:rgba(16,24,40,.12);color:var(--ui-on-primary)}
+.flow-node.start .flow-cap{color:var(--ui-on-primary)}
+.cf-n.dec,.flow-node.decision{border-color:var(--ui-primary);color:var(--ui-primary-ink)}
+.flow-label{color:var(--ui-primary-ink);border-color:var(--ui-p200)}
+.lg.prio{color:var(--ui-primary-ink);background:var(--ui-p50);border-color:var(--ui-primary)}
+.tour-hl{outline-color:var(--ui-primary)}
+/* level risiko: STOP=danger, Berisiko=warn, Waspada=info (bukan teal) */
+.topt.mid,.tv.mid{background:var(--ui-warn-bg);border-color:var(--ui-warn-line)}
+.topt.warn{background:var(--ui-info-bg);border-color:var(--ui-info-line)}
+.lv.mid{color:var(--ui-warn);border-color:var(--ui-warn-line);background:#fff}
+.lv.warn{color:var(--e-t);border-color:var(--ui-info-line);background:#fff}
+.lv.stop{color:var(--ui-danger-d);border-color:var(--ui-danger-line)}
+.tv.stop{color:var(--ui-danger-d)}
+.tv.mid{color:var(--ui-warn)}
+.cf-n.warn{background:var(--ui-info-bg);border-color:var(--ui-info-line);color:var(--e-t)}.cf-n.warn small{color:var(--e-t)}
+.cf-n.stop{color:var(--ui-danger-d)}
+.static-note{background:var(--ui-warn-bg);border-color:var(--ui-warn-line);color:var(--ui-warn)}
+.tag-stop,.tag.stop{background:var(--ui-danger);color:#fff}
+.req.conditional{color:var(--ui-warn)}
+.needs-entry{border-color:var(--ui-danger-line)!important;background:var(--ui-danger-bg)!important}
+.field.needs-entry>label{color:var(--ui-danger-d)}
+.field.needs-entry input,.field.needs-entry select,.field.needs-entry textarea{border-color:var(--ui-danger)!important;background:var(--ui-danger-bg)}
+.stopbox{color:var(--ui-danger-d)}
+.err{background:var(--ui-danger-bg);border-color:var(--ui-danger-line);color:var(--ui-danger-d)}
+.export-status.error{color:var(--ui-danger-d)}
+/* stepper / langkah */
+.stepper{background:var(--ui-gray-100);border-radius:var(--ui-r-tile)}
+.step-tab{color:var(--ui-gray-600)}
+.step-tab span{background:var(--ui-gray-200);color:var(--ui-ink)}
+.step-tab.active{background:var(--ui-p100);color:var(--ui-primary-ink);box-shadow:none}
+.step-tab.active span{background:var(--ui-primary);color:var(--ui-on-primary)}
+.lab-steps li::before{background:var(--ui-primary);color:var(--ui-on-primary)}
+.edu-bar i,.tour-progress i,.tour-auto i,.edu-dots i.on{background:var(--ui-primary)}
+/* CTA bigcard beranda */
+.bigcard{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);box-shadow:var(--ui-elev-3)}
+.bigcard:hover{box-shadow:var(--ui-elev-3)}
+.bigcard .bc-ico{background:rgba(16,24,40,.12)}
+.bigcard.alt{background:#fff;color:var(--ui-primary-ink);border-color:var(--ui-primary);box-shadow:var(--ui-elev-2)}
+.bigcard.alt .bc-ico{background:var(--ui-p100)}
 </style>
 </head>
 <body>
